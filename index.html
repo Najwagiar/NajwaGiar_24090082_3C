@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mini Resto App Aesthetic</title>
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<!-- Aesthetic Custom Style -->
+<style>
+  body {
+  background: linear-gradient(135deg, #7a5533, #4a3320) !important;
+  background-attachment: fixed;
+  font-family: "Poppins", sans-serif;
+  color: #f8eee2;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("https://www.toptal.com/designers/subtlepatterns/uploads/wood_pattern.png");
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+/* Card rustic latte cream */
+.app-card {
+  background: rgba(255, 250, 244, 0.97);
+  border: 1px solid #c49a6c;
+  border-radius: 16px;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.25);
+  color: #3b2415;
+}
+
+/* Title gold rustic */
+.title {
+  color: #e1b382;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 0 14px rgba(225, 179, 130, 0.55);
+}
+
+/* Button spicy caramel red + gold shadow */
+.btn-primary {
+  background: linear-gradient(135deg, #a63d26, #6d2819) !important;
+  color: #fff !important;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(166,61,38,0.35);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #b8452d, #5b2016) !important;
+}
+
+/* Accent button — Hazelnut gold */
+.btn-accent {
+  background: linear-gradient(135deg, #caa16f, #8a6844) !important;
+  color: #fff !important;
+}
+.btn-accent:hover {
+  background: linear-gradient(135deg, #d8b07b, #755635) !important;
+}
+
+/* Delete — dark espresso */
+.btn-danger {
+  background: #3c1a12 !important;
+  color: #fff;
+}
+.btn-danger:hover {
+  background: #1f0d08 !important;
+}
+
+/* Price — caramel highlight */
+.menu-price {
+  color: #b87441;
+  font-weight: 600;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: 35px;
+  padding: 14px;
+  color: #e1c2a4;
+  font-size: 13px;
+  letter-spacing: .5px;
+}
+
+</style>
+
+
+
+</head>
+<body class="min-h-screen">
+
+<div id="app" class="container mx-auto p-6 max-w-4xl">
+
+  <h1 class="text-3xl title text-center mb-6"> 🍽️Spicyyang Mini Resto </h1>
+
+  <!-- Form Tambah Menu -->
+  <div class="app-card p-5 shadow mb-6">
+    <h2 class="text-lg title mb-2">Tambah Menu Makanan</h2>
+    
+    <form id="formMenu" class="grid gap-3">
+      <input type="text" id="nama" placeholder="Nama Makanan" class="border p-2 rounded w-full" required>
+      <input type="number" id="harga" placeholder="Harga (Rp)" class="border p-2 rounded w-full" required>
+      <textarea id="deskripsi" placeholder="Deskripsi Makanan" class="border p-2 rounded w-full"></textarea>
+      <input type="text" id="foto" placeholder="URL Foto (opsional)" class="border p-2 rounded w-full">
+
+      <button type="submit" class="btn-primary text-white rounded p-2">Tambah Menu</button>
+    </form>
+  </div>
+
+  <!-- Daftar Menu -->
+  <div>
+    <h2 class="text-xl title mb-3">📋 Daftar Menu</h2>
+    <div id="menuList" class="grid md:grid-cols-3 gap-4"></div>
+  </div>
+
+  <!-- Pesanan -->
+  <div class="mt-8 app-card p-4 shadow">
+    <h2 class="text-lg title mb-2">🛒 Daftar Pesanan</h2>
+    <ul id="orderList" class="divide-y divide-gray-200"></ul>
+    <p id="totalHarga" class="font-bold mt-3 text-right"></p>
+  </div>
+
+</div>
+
+<footer>
+  © 2025 Mini Resto by Najwa 
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
